@@ -1,0 +1,108 @@
+.footer {
+  border-top: 1px solid var(--line);
+  padding-block: var(--space-7) var(--space-5);
+}
+
+.footer__top {
+  display: grid;
+  gap: var(--space-6);
+  padding-bottom: var(--space-7);
+}
+
+.footer__id {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.footer__id p {
+  display: grid;
+  line-height: 1.4;
+}
+
+.footer__id strong {
+  font-weight: 600;
+}
+
+.footer__id span {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.footer__nav a {
+  display: inline-block;
+  padding-block: var(--space-2);
+}
+
+.footer__nav a:hover {
+  color: var(--text);
+}
+
+.footer__social {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.footer__social a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-base) var(--ease-out);
+}
+
+.footer__social a:hover {
+  color: var(--accent-text);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+  color: var(--text-faint);
+}
+
+.footer__top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  color: var(--text-muted);
+  transition: color var(--dur-fast) ease;
+}
+
+.footer__top-link:hover {
+  color: var(--accent-text);
+}
+
+.footer__top-link svg {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.footer__top-link:hover svg {
+  transform: translateY(-3px);
+}
+
+@media (min-width: 860px) {
+  .footer__top {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: var(--space-8);
+  }
+}

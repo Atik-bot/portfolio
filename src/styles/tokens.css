@@ -1,0 +1,89 @@
+/* Design tokens. Every colour, size and duration used in components comes from here. */
+
+:root {
+  /* Type */
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+  --text-2xl: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  --text-display: clamp(3.25rem, 1.6rem + 7.2vw, 8.5rem);
+
+  --leading-tight: 1.02;
+  --leading-snug: 1.2;
+  --leading-body: 1.65;
+
+  /* Space (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-section: clamp(5rem, 3.5rem + 6vw, 10rem);
+
+  /* Layout */
+  --container: 80rem;
+  --gutter: clamp(1.25rem, 0.6rem + 3.2vw, 4rem);
+  --nav-height: 4.25rem;
+
+  /* Shape */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 900ms;
+
+  /* Dark (default) */
+  --bg: #0d0d0c;
+  --bg-raised: #161614;
+  --bg-sunken: #080807;
+  --surface-hover: #1d1d1a;
+  --text: #edebe6;
+  --text-muted: #a8a59e;
+  --text-faint: #8a877f;
+  --line: rgb(237 235 230 / 0.1);
+  --line-strong: rgb(237 235 230 / 0.22);
+  --accent: #ff6b3d;
+  --accent-text: #ff8a63;
+  --accent-ink: #120a06;
+  --accent-soft: rgb(255 107 61 / 0.12);
+  --shadow-lg: 0 30px 80px -30px rgb(0 0 0 / 0.7);
+  --portrait-glow: rgb(255 107 61 / 0.18);
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f3f1ec;
+  --bg-raised: #fbfaf7;
+  --bg-sunken: #e9e6df;
+  --surface-hover: #ffffff;
+  --text: #151513;
+  --text-muted: #55524c;
+  --text-faint: #6a6760;
+  --line: rgb(21 21 19 / 0.1);
+  --line-strong: rgb(21 21 19 / 0.22);
+  --accent: #d2491a;
+  --accent-text: #b13c12;
+  --accent-ink: #ffffff;
+  --accent-soft: rgb(210 73 26 / 0.1);
+  --shadow-lg: 0 30px 70px -35px rgb(40 30 20 / 0.35);
+  --portrait-glow: rgb(210 73 26 / 0.14);
+
+  color-scheme: light;
+}

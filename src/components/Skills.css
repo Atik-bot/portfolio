@@ -1,0 +1,193 @@
+.skills__key {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 0.15em;
+  margin-inline: 0.15em;
+}
+
+.skills__table {
+  border-top: 1px solid var(--line-strong);
+}
+
+.skills__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-6);
+  border-bottom: 1px solid var(--line);
+  transition: background-color var(--dur-base) ease;
+}
+
+.skills__meta h4 {
+  font-size: var(--text-lg);
+  transition: color var(--dur-fast) ease;
+  letter-spacing: -0.02em;
+}
+
+.skills__meta p {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  margin-top: var(--space-1);
+}
+
+.skills__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  align-content: start;
+  font-size: var(--text-md);
+  color: var(--text-muted);
+}
+
+.skills__items li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.skills__items li.is-core {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.skills__items li.is-core::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.skills__count {
+  position: absolute;
+  top: var(--space-6);
+  right: 0;
+  color: var(--text-faint);
+}
+
+@media (min-width: 860px) {
+  .skills__row {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr) 3rem;
+    gap: var(--space-7);
+  }
+
+  .skills__row:hover .skills__meta h4 {
+    color: var(--accent-text);
+  }
+
+  .skills__count {
+    position: static;
+    text-align: right;
+  }
+}
+
+/* ---------- Primary stack (highlighted focus) ---------- */
+
+.primary-stack {
+  margin-bottom: var(--space-8);
+}
+
+.primary-stack__title,
+.skills__subtitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  margin-bottom: var(--space-4);
+}
+
+.primary-stack__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.primary-stack__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line-strong);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.primary-stack__item {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  min-height: 8.5rem;
+  padding: var(--space-5);
+  background: var(--bg-raised);
+  transition: background-color var(--dur-base) ease;
+}
+
+/* Accent rule that draws across the top of a tile on hover */
+.primary-stack__item::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.primary-stack__item:hover {
+  background: var(--surface-hover);
+}
+
+.primary-stack__item:hover::before {
+  transform: none;
+}
+
+.primary-stack__index {
+  color: var(--accent-text);
+  margin-bottom: auto;
+}
+
+.primary-stack__name {
+  margin-top: var(--space-5);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.primary-stack__kind {
+  color: var(--text-faint);
+  font-size: 0.6875rem;
+}
+
+/* An odd last tile spans the row so the grid has no empty cell */
+.primary-stack__item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 760px) {
+  .primary-stack__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .primary-stack__item:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  /* 7 tiles in 4 columns: the last one fills the remaining two cells */
+  .primary-stack__item:nth-child(7):last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 1100px) {
+  .primary-stack__item {
+    min-height: 10rem;
+  }
+}

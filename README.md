@@ -1,93 +1,85 @@
 # Atik Shahrier Rakir — Portfolio
 
-Personal portfolio website. Pure HTML5 + CSS3 + vanilla JavaScript — no frameworks, no build step. Deployable anywhere as static files.
+Single-page portfolio for a software developer. React 18 + TypeScript + Vite, plain CSS, no UI
+or animation libraries. Runtime dependencies: `react`, `react-dom`, `react-icons`.
 
-**Design concept: "Deep Graph"** — deep ink navy + electric teal + warm amber, with an animated node-graph hero background (a nod to GCN research). Space Grotesk / Inter / JetBrains Mono.
+## Run
 
-## Run locally
-
-Any static server works. From the project root:
+Use Node.js 18.18+ (22 LTS recommended; see `.nvmrc`) and npm. From this folder:
 
 ```bash
-# Option A — Python (pre-installed on most systems)
-python -m http.server 8000
-# then open http://localhost:8000
-
-# Option B — Node
-npx serve .
-
-# Option C — Vite dev server with hot reload
-npm create vite@latest . -- --template vanilla   # or just: npx vite .
-npx vite
+npm ci              # install exact dependency versions
+npm run dev         # dev server at http://127.0.0.1:5173
+npm run build       # typecheck + production build into dist/
+npm run preview     # serve dist/ at http://127.0.0.1:4173
+npm run lint
+python verify_build.py   # after a build: checks every referenced asset is served
 ```
 
-Opening `index.html` directly via `file://` also works, but use a server for accurate font/asset behavior.
+## Edit content
 
-## Project structure
+Nearly everything on the page comes from two files:
+
+| What | Where |
+| --- | --- |
+| Name, role, contact links, About text, projects, research, experience, education, certification | `src/data/portfolio.json` |
+| Skill groups (and which skills are highlighted as "core") | `src/data/skills.ts` |
+| Navigation labels | `src/data/navigation.ts` |
+| Résumé PDF | `public/resume/Atik_Shahrier_Rakir_CV.pdf` |
+
+Notes on `portfolio.json`:
+
+- **Projects** sort by `featuredPriority` (lower first). The first three with screenshots become
+  large featured rows; `advertising-analytics` and `stranger-things` are listed in the archive
+  (see `ARCHIVE_IDS` in `src/components/Projects.tsx`). Research projects show their figures
+  uncropped.
+- **Images** need `src`, `alt`, `width` and `height` (pixel size, used to prevent layout shift).
+  Put screenshots in `public/images/projects/<id>/`. A project with `"hasValidScreenshot": false`
+  shows its tech stack as a diagram instead.
+- **Experience** entries show `responsibilities`, `technologies` and `website` only when present.
+  The DataSoft entry currently has empty lists; add items there to show them.
+- **Research metrics** (`metrics`) are the headline numbers; keep them quoted from the Results text.
+
+## Structure
 
 ```
-portfolio/
-├── index.html              # single-page site, all sections
-├── css/
-│   ├── reset.css           # minimal modern reset
-│   ├── variables.css       # design tokens (colors, type, spacing) + light theme
-│   ├── main.css            # layout, buttons, badges, reveal animations, footer
-│   └── components/         # one file per section component
-├── js/
-│   ├── theme.js            # dark/light toggle (dark default, persisted)
-│   ├── navbar.js           # sticky blur, mobile menu, scroll spy
-│   ├── graph-canvas.js     # animated node-graph hero (Canvas 2D)
-│   ├── scroll-animations.js# IntersectionObserver reveals
-│   ├── typing.js           # rotating typewriter line in the hero
-│   ├── project-gallery.js  # screenshot carousel in project cards
-│   └── main.js             # contact form + utilities
-├── assets/
-│   ├── images/             # portrait + projects/<name>/N.webp galleries
-│   ├── icons/favicon.svg
-│   └── cv/atik-cv.pdf      # served by the "Download CV" button
-├── robots.txt
-├── sitemap.xml
-└── README.md
+src/
+  main.tsx, App.tsx       entry and page composition
+  styles/tokens.css       design tokens: colour (dark + light), type scale, spacing, motion
+  styles/base.css         reset, typography, buttons, chips, reveal-on-scroll, section header
+  components/             one component + one stylesheet per section
+  hooks/                  theme, active nav section, scroll reveal, Dhaka clock
+  lib/                    small helpers
+  data/                   all content
+public/                   images, résumé, favicon, social preview, robots.txt
+docs/legacy/              reports and hash manifests from the previous (3D template) version
 ```
 
-## Things to update before going live
+## Design
 
-- [ ] **LinkedIn URL** — `index.html` currently links to `linkedin.com/in/atik-shahrier-rakir`. Search for that string and replace with your exact profile URL.
-- [ ] **Contact form** — create a free form at [formspree.io](https://formspree.io), then replace `YOUR_FORM_ID` in the `<form action="...">` in `index.html`. Until then, the form falls back to opening the visitor's email app (mailto).
-- [ ] **Domain** — `robots.txt`, `sitemap.xml`, and the `og:url` meta tag use `https://atikshahrier.dev/` as a placeholder. Replace with your real domain after deploying.
-- [ ] **CV** — drop an updated PDF at `assets/cv/atik-cv.pdf` whenever your CV changes.
+Dark theme by default with a light theme toggle (saved in `localStorage` as `atik-v3-theme`;
+first visit follows the system setting). Type: Geist, Geist Mono and Instrument Serif (Google
+Fonts). One accent colour (signal orange). The recurring motif is a graph of nodes and edges:
+the logo, the hero diagram, the experience rail and the stack diagrams, a nod to the GCN research.
 
-## Deploy checklist
+Motion is CSS-only (entrance, reveal-on-scroll, hover) and is switched off under
+`prefers-reduced-motion`. Content is never hidden if JavaScript fails to run.
 
-1. Update the items above.
-2. Pick a host:
+## Deploy (Vercel)
 
-### Vercel (recommended)
+Framework **Vite**, install `npm ci`, build `npm run build`, output `dist`. `vercel.json` already
+sets these. Serve from the domain root (asset paths start with `/`).
+
+After choosing the production domain, edit `index.html`: add `<link rel="canonical">` and
+`og:url`, and make `og:image` an absolute URL so link previews work.
+
+## Git note
+
+This folder is owned by a different Windows account than the one you work in, so Git refuses to
+run here until you trust it once:
+
 ```bash
-npm i -g vercel
-vercel          # from the project root; accept defaults (static site)
-vercel --prod
+git config --global --add safe.directory "C:/Users/Rakir/Desktop/portfolio v3/updated v3_youtube"
 ```
-Or connect the GitHub repo at vercel.com → "Add New Project" → framework preset: **Other** → deploy.
 
-### Netlify
-Drag-and-drop the folder at app.netlify.com/drop, or connect the repo (build command: none, publish directory: `/`).
-
-### GitHub Pages
-```bash
-git init && git add . && git commit -m "Portfolio"
-git branch -M main
-git remote add origin https://github.com/Atik-bot/portfolio.git
-git push -u origin main
-```
-Then repo → Settings → Pages → Source: `main` branch, `/ (root)`.
-
-3. After deploy: run Lighthouse (Chrome DevTools → Lighthouse) and verify 90+ across Performance / Accessibility / Best Practices / SEO.
-
-## Performance & accessibility notes
-
-- Images are lazy-loaded (except the hero portrait, which is `fetchpriority="high"`) and served as WebP with PNG fallback.
-- Dark mode is the default; the toggle persists via `localStorage`.
-- `prefers-reduced-motion` is respected — the graph canvas renders a static frame and reveals appear without animating.
-- Semantic landmarks, skip link, ARIA labels, keyboard-navigable menu and filters, visible focus rings.
-- Responsive from 320px up.
+Branch `main` holds the pre-redesign snapshot; `redesign` holds this version.

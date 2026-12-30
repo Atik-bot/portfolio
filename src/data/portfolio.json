@@ -1,0 +1,707 @@
+{
+  "name": "Atik Shahrier Rakir",
+  "shortName": "Atik Shahrier",
+  "role": "Software Developer",
+  "company": "DataSoft Systems Bangladesh Limited",
+  "email": "atikshahrierr@gmail.com",
+  "phone": "+8801782980062",
+  "location": "Dhaka, Bangladesh",
+  "github": "https://github.com/Atik-bot",
+  "linkedin": "https://www.linkedin.com/in/atik-shahrier-rakir",
+  "linkedinVerified": true,
+  "resume": "/resume/Atik_Shahrier_Rakir_CV.pdf",
+  "about": [
+    "My background is in Computer Science and Engineering at AIUB (2022–2026) and full-stack development. I like problems that span the whole stack — from secure role-based dashboards to deep learning pipelines for sequential and relational data.",
+    "On the web side, I've shipped real platforms: an emergency medical response system with live GPS dispatching, a pet adoption site, a client website for a wellness brand, and management systems with authentication, notifications, and admin tooling. On the research side, I work on deep learning for sequential and relational data — GCN-RNN hybrids for stock prediction, and LSTM/TCN models that predict user intent from in-air micro-gestures in AR.",
+    "What ties it together: clean, scalable code, careful evaluation, and an obsession with systems that actually work outside the demo."
+  ],
+  "facts": [
+    {
+      "title": "University",
+      "body": "AIUB — BSc in CSE"
+    },
+    {
+      "title": "Education",
+      "body": "2022–2026"
+    },
+    {
+      "title": "Focus",
+      "body": "Full-stack web · Deep learning"
+    },
+    {
+      "title": "Languages",
+      "body": "Bangla · English · Hindi"
+    }
+  ],
+  "projects": [
+    {
+      "id": "naturescare",
+      "name": "Nature's Care",
+      "description": "Freelance client website for a women-centered wellness brand — bilingual Bangla/English content, programs, courses, and blog, shipped to production.",
+      "year": "2026",
+      "category": "Web Development",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Netlify"
+      ],
+      "images": [
+        {
+          "src": "/images/projects/naturescare/1.webp",
+          "alt": "Nature’s Care homepage",
+          "width": 1400,
+          "height": 1681
+        },
+        {
+          "src": "/images/projects/naturescare/2.webp",
+          "alt": "Courses page",
+          "width": 1400,
+          "height": 1759
+        },
+        {
+          "src": "/images/projects/naturescare/3.webp",
+          "alt": "Blog page",
+          "width": 1400,
+          "height": 1144
+        },
+        {
+          "src": "/images/projects/naturescare/4.webp",
+          "alt": "Contact page",
+          "width": 1400,
+          "height": 1368
+        }
+      ],
+      "links": [
+        {
+          "url": "https://naturescare.netlify.app/",
+          "label": "Live website"
+        }
+      ],
+      "details": [
+        "Designed, developed, and shipped a production website for a women-centered wellness and healing brand.",
+        "Delivered bilingual Bangla/English content across programs, courses, blog, and contact sections.",
+        "Deployed on Netlify with a responsive editorial design and light/dark support."
+      ],
+      "featuredPriority": 0,
+      "hasValidScreenshot": true
+    },
+    {
+      "id": "gcnrnn",
+      "name": "GCN-RNN Stock Predictor",
+      "description": "Undergraduate thesis fusing Graph Convolutional Networks with recurrent layers to forecast stock prices — best-in-class R² of 0.894 against five baselines.",
+      "year": "2025",
+      "category": "Research",
+      "technologies": [
+        "Python",
+        "PyTorch",
+        "PyTorch Geometric",
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "Seaborn"
+      ],
+      "images": [
+        {
+          "src": "/images/projects/gcnrnn/1.webp",
+          "alt": "Hybrid GCN-RNN architecture",
+          "width": 1379,
+          "height": 773
+        },
+        {
+          "src": "/images/projects/gcnrnn/2.webp",
+          "alt": "Correlation-based stock graph",
+          "width": 612,
+          "height": 363
+        },
+        {
+          "src": "/images/projects/gcnrnn/3.webp",
+          "alt": "Prediction results plot",
+          "width": 791,
+          "height": 859
+        }
+      ],
+      "links": [
+        {
+          "url": "https://github.com/Atik-bot/Stock_Price_Prediction_using_GCN_RNN",
+          "label": "Source code"
+        },
+        {
+          "url": "#research",
+          "label": "Read research"
+        }
+      ],
+      "details": [
+        "Developed a hybrid GCN-RNN model for stock forecasting using relational and temporal data patterns.",
+        "Built an end-to-end pipeline for time-series preprocessing, feature extraction, and graph construction.",
+        "Evaluated performance and generated analytical visualizations using Matplotlib and Seaborn."
+      ],
+      "featuredPriority": 2,
+      "hasValidScreenshot": true
+    },
+    {
+      "id": "argesture",
+      "name": "AR Gesture Intent Modeling",
+      "description": "HCI research predicting whether an in-air micro-gesture is intentional before it completes — 88.5% accuracy at just 60% gesture completion, mitigating the Midas Touch problem.",
+      "year": "2026",
+      "category": "Research",
+      "technologies": [
+        "Python",
+        "LSTM",
+        "TCN",
+        "Transformer"
+      ],
+      "images": [
+        {
+          "src": "/images/projects/argesture/1.webp",
+          "alt": "Predictive intent-aware AR framework architecture",
+          "width": 1400,
+          "height": 719
+        },
+        {
+          "src": "/images/projects/argesture/2.webp",
+          "alt": "Early prediction accuracy across completion ratios",
+          "width": 1180,
+          "height": 654
+        },
+        {
+          "src": "/images/projects/argesture/3.webp",
+          "alt": "Training convergence curves",
+          "width": 1400,
+          "height": 525
+        }
+      ],
+      "links": [
+        {
+          "url": "https://github.com/Atik-bot/Predictive-AR-Gesture",
+          "label": "Source code"
+        },
+        {
+          "url": "#research",
+          "label": "Read research"
+        }
+      ],
+      "details": [
+        "Developed LSTM and TCN deep learning models for intent prediction from in-air micro-gesture sequences in AR.",
+        "Modeled gesture intent to mitigate the Midas Touch problem and reduce unintended interactions.",
+        "Performed preprocessing, training, hyperparameter tuning and evaluation on temporal gesture datasets."
+      ],
+      "featuredPriority": 3,
+      "hasValidScreenshot": true
+    },
+    {
+      "id": "pawshome",
+      "name": "PawsHome",
+      "description": "Live pet adoption platform — browsable pet profiles, adoption requests with admin approval, owner listings, and a user dashboard.",
+      "year": "2025",
+      "category": "Full-Stack",
+      "technologies": [
+        "PHP",
+        "MySQL",
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "images": [
+        {
+          "src": "/images/projects/pawshome/1.webp",
+          "alt": "PawsHome pet detail page",
+          "width": 1400,
+          "height": 924
+        },
+        {
+          "src": "/images/projects/pawshome/2.webp",
+          "alt": "User dashboard",
+          "width": 1400,
+          "height": 1525
+        },
+        {
+          "src": "/images/projects/pawshome/3.webp",
+          "alt": "Add a pet form",
+          "width": 1400,
+          "height": 1379
+        },
+        {
+          "src": "/images/projects/pawshome/4.webp",
+          "alt": "Registration page",
+          "width": 1400,
+          "height": 1339
+        }
+      ],
+      "links": [
+        {
+          "url": "https://pawshomes.infinityfree.io/?i=1",
+          "label": "Live website"
+        }
+      ],
+      "details": [
+        "Built and deployed a live pet adoption platform with browsable pet profiles, owner listings, and a user dashboard.",
+        "Implemented adoption requests with admin review and approval, account registration, and authentication.",
+        "Designed a responsive interface with pet recommendations and contact channels for adopters."
+      ],
+      "featuredPriority": 11,
+      "hasValidScreenshot": true
+    },
+    {
+      "id": "lostfound",
+      "name": "Lost & Found Network",
+      "description": "Community platform to report, search, and recover lost items — automated matching, claim verification, and real-time notifications.",
+      "year": "2025",
+      "category": "Full-Stack",
+      "technologies": [
+        "PHP",
+        "MySQL",
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "images": [
+        {
+          "src": "/images/projects/lostfound/1.webp",
+          "alt": "Sign-in page with feature highlights",
+          "width": 1400,
+          "height": 602
+        },
+        {
+          "src": "/images/projects/lostfound/2.webp",
+          "alt": "Item listings",
+          "width": 1400,
+          "height": 894
+        },
+        {
+          "src": "/images/projects/lostfound/3.webp",
+          "alt": "Item detail and claim flow",
+          "width": 1400,
+          "height": 930
+        },
+        {
+          "src": "/images/projects/lostfound/4.webp",
+          "alt": "Admin dashboard",
+          "width": 1293,
+          "height": 1536
+        }
+      ],
+      "links": [
+        {
+          "url": "https://github.com/Atik-bot/Lost-Found-Management-System-Improved",
+          "label": "Source code"
+        }
+      ],
+      "details": [
+        "Developed a role-based lost and found management platform with secure authentication and admin controls.",
+        "Built automated item matching and notifications using category and location-based filtering.",
+        "Implemented image upload, real-time notifications, and an administrative dashboard."
+      ],
+      "featuredPriority": 12,
+      "hasValidScreenshot": true
+    },
+    {
+      "id": "fastaid",
+      "name": "FastAID",
+      "description": "Emergency medical response platform with multi-role dashboards, live GPS tracking, automated responder dispatch, and integrated payments.",
+      "year": "2025",
+      "category": "Full-Stack",
+      "technologies": [
+        "PHP",
+        "MySQL",
+        "JavaScript",
+        "Browser Geolocation API"
+      ],
+      "images": [
+        {
+          "src": "/images/projects/fastaid/1.webp",
+          "alt": "FastAID landing page",
+          "width": 1400,
+          "height": 1076
+        },
+        {
+          "src": "/images/projects/fastaid/2.webp",
+          "alt": "Request help with live location",
+          "width": 1400,
+          "height": 1087
+        },
+        {
+          "src": "/images/projects/fastaid/3.webp",
+          "alt": "Login page",
+          "width": 1400,
+          "height": 671
+        },
+        {
+          "src": "/images/projects/fastaid/4.webp",
+          "alt": "Registration page",
+          "width": 1400,
+          "height": 1049
+        }
+      ],
+      "links": [
+        {
+          "url": "https://github.com/Atik-bot/FastAID-Emergency-Medical-Response-Platform-",
+          "label": "Source code"
+        }
+      ],
+      "details": [
+        "Engineered a multi-role emergency response platform with role-based dashboards and secure session authentication.",
+        "Integrated real-time GPS emergency tracking and automated responder dispatching.",
+        "Implemented payments supporting cards, bank transfers, and mobile banking."
+      ],
+      "featuredPriority": 13,
+      "hasValidScreenshot": true
+    },
+    {
+      "id": "eventms",
+      "name": "Event Management System",
+      "description": "Desktop app with separate user/admin authentication, request workflows, live status notifications, and SQL-injection-hardened CRUD.",
+      "year": "2024",
+      "category": "Desktop Applications",
+      "technologies": [
+        "C#",
+        ".NET WinForms",
+        "SQL Server LocalDB",
+        "ADO.NET"
+      ],
+      "images": [
+        {
+          "src": "/images/projects/eventms/1.webp",
+          "alt": "Application window",
+          "width": 478,
+          "height": 267
+        },
+        {
+          "src": "/images/projects/eventms/2.webp",
+          "alt": "Event request view",
+          "width": 398,
+          "height": 259
+        },
+        {
+          "src": "/images/projects/eventms/3.webp",
+          "alt": "Admin management view",
+          "width": 415,
+          "height": 260
+        },
+        {
+          "src": "/images/projects/eventms/4.webp",
+          "alt": "Notifications view",
+          "width": 406,
+          "height": 266
+        }
+      ],
+      "links": [
+        {
+          "url": "https://github.com/Atik-bot/Event-Management-System",
+          "label": "Source code"
+        }
+      ],
+      "details": [
+        "Developed a desktop event management system with separate user and admin authentication.",
+        "Built request management and notification features with database-driven status updates.",
+        "Used parameterized queries and input validation for secure profile and event CRUD operations."
+      ],
+      "featuredPriority": 14,
+      "hasValidScreenshot": true
+    },
+    {
+      "id": "obsdeck",
+      "name": "OBS Deck",
+      "description": "An HCI hardware project: a custom-built physical macro deck that controls OBS Studio wirelessly — tactile buttons for recording, streaming, audio, and scene control, with LED status indicators.",
+      "year": "2026",
+      "category": "Hardware/HCI",
+      "technologies": [
+        "ESP32",
+        "Bluetooth",
+        "Hardware"
+      ],
+      "images": [
+        {
+          "src": "/images/projects/obsdeck/1.webp",
+          "alt": "OBS Deck control layout poster",
+          "width": 1254,
+          "height": 1254
+        },
+        {
+          "src": "/images/projects/obsdeck/2.webp",
+          "alt": "The physical OBS Deck device",
+          "width": 511,
+          "height": 622
+        },
+        {
+          "src": "/images/projects/obsdeck/3.webp",
+          "alt": "ESP32 circuit schematic",
+          "width": 1400,
+          "height": 798
+        }
+      ],
+      "links": [
+        {
+          "url": "https://github.com/Atik-bot/obs-deck-wireless-stream-controller",
+          "label": "Source code"
+        }
+      ],
+      "details": [
+        "Designed and built a physical macro deck that wirelessly controls OBS Studio over Bluetooth.",
+        "Implemented tactile recording, streaming, audio, scene and screenshot controls with LED status indicators.",
+        "Engineered an ESP32 circuit with a lithium battery charging module and multi-switch button matrix."
+      ],
+      "featuredPriority": 15,
+      "hasValidScreenshot": true
+    },
+    {
+      "id": "text-to-figma",
+      "name": "Text-to-Figma Generator",
+      "category": "Full-Stack",
+      "year": "",
+      "technologies": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "FastAPI",
+        "Python",
+        "Figma Plugin API"
+      ],
+      "description": "An AI-powered design tool that turns natural language prompts into structured UI designs and editable Figma elements.",
+      "details": [
+        "Built a Next.js frontend and FastAPI backend with interactive previews and schema validation.",
+        "Integrated LLMs to convert natural language prompts into structured UI designs.",
+        "Used the Figma Plugin API to transform generated JSON into editable Figma elements."
+      ],
+      "images": [],
+      "links": [
+        {
+          "label": "Source code",
+          "url": "https://github.com/Atik-bot/text-to-figma"
+        }
+      ],
+      "featuredPriority": 1,
+      "hasValidScreenshot": false
+    },
+    {
+      "id": "advertising-analytics",
+      "name": "Social Media Advertising Analytics using Machine Learning",
+      "category": "AI/ML",
+      "year": "",
+      "technologies": [
+        "Python",
+        "scikit-learn",
+        "Pandas",
+        "NumPy"
+      ],
+      "description": "Machine learning research predicting social media advertising performance, comparing classification models and analyzing campaign engagement.",
+      "details": [
+        "Developed and evaluated machine learning models for predicting social media advertising performance.",
+        "Compared Logistic Regression, Decision Tree, KNN, Naive Bayes, Random Forest, and Gradient Boosting.",
+        "Analyzed campaign engagement with Accuracy, Precision, Recall, F1-Score, and ROC-AUC."
+      ],
+      "images": [],
+      "links": [
+        {
+          "label": "Source code",
+          "url": "https://github.com/Atik-bot/Predicting-social-media-advertising-performance-using-machine-learning."
+        }
+      ],
+      "featuredPriority": 18,
+      "hasValidScreenshot": false
+    },
+    {
+      "id": "stranger-things",
+      "name": "Stranger Things Themed Interactive Graphics Environment",
+      "category": "Computer Graphics",
+      "year": "",
+      "technologies": [
+        "C++",
+        "OpenGL",
+        "GLUT"
+      ],
+      "description": "A 2D interactive graphics environment inspired by Stranger Things, built with OpenGL and GLUT.",
+      "details": [
+        "Implemented the Midpoint Circle Algorithm, procedural object generation, and animation effects.",
+        "Applied 2D transformations, scene rendering, and real-time visual interactions across multiple scenes."
+      ],
+      "images": [],
+      "links": [
+        {
+          "label": "Source code",
+          "url": "https://github.com/Atik-bot/stranger-things-opengl-environment"
+        }
+      ],
+      "featuredPriority": 20,
+      "hasValidScreenshot": false
+    }
+  ],
+  "education": [
+    {
+      "years": "2022–2026",
+      "degree": "Bachelor of Science in Computer Science and Engineering",
+      "school": "American International University-Bangladesh (AIUB)",
+      "detail": "Dhaka, Bangladesh"
+    },
+    {
+      "years": "2018–2020",
+      "degree": "Higher Secondary Certificate (HSC) — Science",
+      "school": "Dhaka City College",
+      "detail": "Dhaka, Bangladesh"
+    },
+    {
+      "years": "2014–2018",
+      "degree": "Secondary School Certificate (SSC) — Science",
+      "school": "Nabinagar Govt. Pilot High School",
+      "detail": "Nabinagar, Brahmanbaria"
+    }
+  ],
+  "research": [
+    {
+      "id": "r-gcnrnn",
+      "title": "Stock Price Prediction Using a Hybrid GCN–RNN Deep Learning Framework",
+      "year": "2025",
+      "abstract": "Stock prices are volatile and never move in isolation, yet time-series models (LSTM/RNN) ignore cross-stock dependencies while graph models (GCN) miss temporal dynamics. This thesis proposes a unified spatiotemporal framework that captures both at once.",
+      "details": [
+        {
+          "title": "Objective",
+          "body": "Jointly model inter-stock relationships and time-based price patterns in a single architecture, and beat standalone baselines on real market data."
+        },
+        {
+          "title": "Approach",
+          "body": "OHLCV data for technology equities (AAPL, MSFT, NVDA) from Yahoo Finance — cleaned, normalized, and windowed into sequences with an 80/20 split. Historical prices are converted into a correlation-based graph (stocks as nodes, correlation strength as edges); the GCN learns spatial dependencies and its output feeds an RNN for sequential learning."
+        },
+        {
+          "title": "Models",
+          "body": "Proposed GCN+RNN hybrid, benchmarked against GCN, RNN, LSTM, LSTM+RNN, and GCN+LSTM."
+        },
+        {
+          "title": "Results",
+          "body": "The hybrid achieved the best overall performance — R² = 0.8941 and MSE = 0.0037 — with the highest R² and lowest MAE among all six models, confirming that joint spatiotemporal learning improves financial forecasting."
+        }
+      ],
+      "tags": [
+        "GCN",
+        "RNN",
+        "Correlation graphs",
+        "PyTorch",
+        "Yahoo Finance OHLCV"
+      ],
+      "projectId": "gcnrnn",
+      "metrics": [
+        {
+          "value": "0.894",
+          "label": "R² score, best of six models"
+        },
+        {
+          "value": "0.0037",
+          "label": "Mean squared error"
+        },
+        {
+          "value": "6",
+          "label": "Models benchmarked"
+        }
+      ]
+    },
+    {
+      "id": "r-argesture",
+      "title": "Predictive Intent Modeling for In-Air Micro-Gestures to Mitigate the Midas Touch Problem in AR Interfaces",
+      "year": "2025 – 2026",
+      "abstract": "AR gesture recognition is reactive — gestures are classified only after they complete, causing latency and the \"Midas Touch\" effect where stray hand movements trigger unintended commands. This work predicts user intent mid-gesture instead.",
+      "details": [
+        {
+          "title": "Objective",
+          "body": "Recognize gesture intent before the gesture finishes, cutting response latency and false activations while keeping interaction natural and low-fatigue."
+        },
+        {
+          "title": "Approach",
+          "body": "SHREC'21 skeleton dataset (180 sequences, 17 gesture classes). Each frame's 140-D hand skeleton is expanded into 327-D kinematic features — per-joint velocity and acceleration, fingertip distances, trajectory smoothness, and hand stability — processed through a fully causal pipeline. A confidence-aware decision layer then issues a three-way verdict per prediction: FIRE (≥0.80), WAIT (0.50–0.80), or REJECT (<0.50)."
+        },
+        {
+          "title": "Models",
+          "body": "Proposed causal dilated TCN, benchmarked against a bidirectional LSTM baseline and a Transformer encoder under identical training."
+        },
+        {
+          "title": "Results",
+          "body": "The TCN leads with 92.94% accuracy and F1, 0.52 ms inference (2.5× faster than LSTM), and the lowest false-positive rate (0.44%). It reaches 88.5% accuracy at just 60% gesture completion — responding ~40% earlier than reactive systems — and FIRE-state decisions are 99.5% accurate, effectively neutralizing Midas Touch activations."
+        }
+      ],
+      "tags": [
+        "TCN",
+        "LSTM",
+        "Transformer",
+        "SHREC'21",
+        "Intent prediction"
+      ],
+      "projectId": "argesture",
+      "metrics": [
+        {
+          "value": "92.94%",
+          "label": "TCN accuracy & F1"
+        },
+        {
+          "value": "88.5%",
+          "label": "Accuracy at 60% gesture completion"
+        },
+        {
+          "value": "0.52 ms",
+          "label": "Inference, 2.5× faster than LSTM"
+        },
+        {
+          "value": "0.44%",
+          "label": "False-positive rate"
+        }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "DataSoft Systems Bangladesh Limited",
+      "position": "Software Developer",
+      "startDate": "2026-08-01",
+      "endDate": null,
+      "current": true,
+      "description": "Working as a Software Developer at DataSoft Systems Bangladesh Limited since August 1, 2026.",
+      "responsibilities": [],
+      "technologies": [],
+      "achievements": [],
+      "website": null
+    },
+    {
+      "company": "",
+      "position": "Freelance Web Developer — Nature's Care",
+      "startDate": "2026",
+      "endDate": "",
+      "current": false,
+      "description": "Designed, built, and shipped a production website for a wellness brand client.",
+      "responsibilities": [],
+      "technologies": [],
+      "achievements": [],
+      "website": "https://naturescare.netlify.app/"
+    },
+    {
+      "company": "",
+      "position": "Research Project — AR Gesture Intent Modeling",
+      "startDate": "2025 — 2026",
+      "endDate": "",
+      "current": false,
+      "description": "Building LSTM/TCN intent-prediction models for in-air micro-gestures in AR. Manuscript in preparation.",
+      "responsibilities": [],
+      "technologies": [],
+      "achievements": [],
+      "website": null
+    },
+    {
+      "company": "",
+      "position": "Research Project — GCN-RNN Stock Forecasting",
+      "startDate": "2025",
+      "endDate": "",
+      "current": false,
+      "description": "Developed a hybrid graph + recurrent deep learning model and an end-to-end financial data pipeline.",
+      "responsibilities": [],
+      "technologies": [],
+      "achievements": [],
+      "website": null
+    }
+  ],
+  "certification": "IT Essentials — Cisco Networking Academy",
+  "corePractices": [
+    "Full-Stack Development",
+    "Backend Development",
+    "RESTful API Design",
+    "Database Design",
+    "Authentication Systems",
+    "Data Analysis",
+    "Deep Learning Pipelines"
+  ]
+}

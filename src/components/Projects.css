@@ -1,0 +1,633 @@
+/* ================= Media frames ================= */
+
+.media {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-sunken);
+  border-radius: var(--radius-md);
+}
+
+.media img {
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+
+.media[data-state="loading"] img {
+  opacity: 0;
+}
+
+.media[data-state="loading"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, var(--line) 50%, transparent 70%) 0 0 / 250% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .media[data-state="loading"]::after {
+    animation: shimmer 1.4s linear infinite;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -150% 0;
+  }
+}
+
+.media--cover {
+  aspect-ratio: 16 / 10;
+}
+
+.media--cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Figures and small screenshots: shown whole on a backdrop, never cropped or upscaled */
+.media--cover.media--whole {
+  display: grid;
+  place-items: center;
+  padding: 7%;
+}
+
+.media--cover.media--whole img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+}
+
+.media--natural {
+  display: grid;
+  place-items: center;
+  min-height: 12rem;
+}
+
+.media--natural img {
+  width: auto;
+  max-height: min(62vh, 40rem);
+  object-fit: contain;
+}
+
+.media__error {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 8rem;
+  color: var(--text-faint);
+}
+
+/* Projects without screenshots: the stack as a chain of graph nodes */
+.media--diagram {
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6) var(--space-5);
+  background:
+    radial-gradient(circle at 50% 50%, var(--accent-soft), transparent 65%),
+    var(--bg-sunken);
+}
+
+.stack-chain {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  row-gap: var(--space-3);
+  max-width: 28rem;
+}
+
+.stack-chain li {
+  display: flex;
+  align-items: center;
+}
+
+.stack-chain li + li::before {
+  content: "";
+  width: 0.9rem;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.stack-chain__node {
+  padding: 0.4rem 0.7rem;
+  font-size: 0.6875rem;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+}
+
+.stack-chain li:first-child .stack-chain__node {
+  border-color: var(--accent);
+}
+
+.media__note {
+  position: absolute;
+  left: var(--space-4);
+  bottom: var(--space-3);
+  font-size: 0.625rem;
+  color: var(--text-faint);
+}
+
+/* ================= Project card (shared) ================= */
+
+.project {
+  position: relative;
+  display: grid;
+  gap: var(--space-5);
+}
+
+.project__visual {
+  position: relative;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: border-color var(--dur-base) ease;
+}
+
+/* Pointer-following highlight over the visual */
+.project__visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.07), transparent 60%);
+  opacity: 0;
+  transition: opacity var(--dur-base) ease;
+}
+
+.project__open-hint {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.4rem 0.7rem;
+  font-size: 0.625rem;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.project:hover .project__visual,
+.project:focus-within .project__visual {
+  border-color: var(--line-strong);
+}
+
+.project:hover .project__visual::after,
+.project:hover .project__open-hint,
+.project:has(.project__trigger:focus-visible) .project__open-hint {
+  opacity: 1;
+  transform: none;
+}
+
+.project:hover .media--cover:not(.media--whole) img {
+  transform: scale(1.025);
+}
+
+.project__body {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.project__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  color: var(--text-faint);
+}
+
+.project__title {
+  font-size: var(--text-xl);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.project__trigger {
+  text-align: left;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  transition: color var(--dur-fast) ease;
+}
+
+/* The button covers the whole card so any click opens the case study */
+.project__trigger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.project__trigger:focus-visible {
+  outline: none;
+}
+
+.project:has(.project__trigger:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 8px;
+  border-radius: var(--radius-md);
+}
+
+.project:hover .project__trigger {
+  color: var(--accent-text);
+}
+
+.project__desc {
+  color: var(--text-muted);
+  max-width: 58ch;
+}
+
+.project__stack {
+  margin-top: var(--space-1);
+}
+
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-2);
+}
+
+/* Real links sit above the stretched button */
+.project__link {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+/* ================= Featured rows ================= */
+
+.projects__featured {
+  display: grid;
+  gap: var(--space-9);
+}
+
+.project--feature .project__title {
+  font-size: var(--text-2xl);
+}
+
+@media (min-width: 960px) {
+  .project--feature {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: var(--space-8);
+    align-items: center;
+  }
+
+  .project--feature:nth-child(even) .project__visual {
+    order: 2;
+  }
+}
+
+/* ================= Grid ================= */
+
+.projects__grid {
+  display: grid;
+  gap: var(--space-8) var(--space-6);
+  margin-top: var(--space-9);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 760px) {
+  .projects__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Stagger the second column for an editorial rhythm */
+  .projects__grid > .project:nth-child(even) {
+    margin-top: var(--space-8);
+  }
+}
+
+/* ================= Archive ================= */
+
+.archive {
+  margin-top: var(--space-9);
+}
+
+.archive__title {
+  color: var(--text-faint);
+  margin-bottom: var(--space-4);
+}
+
+.archive ul {
+  border-top: 1px solid var(--line-strong);
+}
+
+.archive__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-4);
+  align-items: center;
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.archive__cat {
+  color: var(--accent-text);
+  grid-column: 1;
+}
+
+.archive__name {
+  grid-column: 1;
+  text-align: left;
+  font-size: var(--text-lg);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  transition: color var(--dur-fast) ease;
+}
+
+.archive__name:hover {
+  color: var(--accent-text);
+}
+
+.archive__stack {
+  grid-column: 1;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.archive__link {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  transition: border-color var(--dur-fast) ease, transform var(--dur-base) var(--ease-out);
+}
+
+.archive__link:hover {
+  border-color: var(--accent);
+  transform: rotate(45deg);
+}
+
+@media (min-width: 860px) {
+  .archive__row {
+    grid-template-columns: 11rem minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  }
+
+  .archive__cat,
+  .archive__name,
+  .archive__stack {
+    grid-column: auto;
+  }
+
+  .archive__link {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+/* ================= Dialog ================= */
+
+.dialog {
+  width: min(100% - 1.5rem, 62rem);
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  padding: 0;
+  color: var(--text);
+  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  overscroll-behavior: contain;
+}
+
+.dialog::backdrop {
+  background: rgb(5 5 4 / 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+:root.has-dialog {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] {
+    animation: dialog-in 0.5s var(--ease-out);
+  }
+
+  .dialog[open]::backdrop {
+    animation: fade-in 0.3s ease;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.dialog__inner {
+  display: grid;
+  gap: var(--space-6);
+  padding: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+}
+
+.dialog__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2) var(--space-4);
+  align-items: start;
+}
+
+.dialog__meta {
+  display: flex;
+  gap: var(--space-4);
+  color: var(--text-faint);
+}
+
+.dialog__head h2 {
+  grid-column: 1;
+  font-size: var(--text-2xl);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.dialog__close {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  transition: border-color var(--dur-fast) ease, transform var(--dur-base) var(--ease-out);
+}
+
+.dialog__close:hover {
+  border-color: var(--text);
+  transform: rotate(90deg);
+}
+
+.gallery {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.gallery__stage .media {
+  border: 1px solid var(--line);
+}
+
+.gallery__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.gallery__caption {
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.gallery__nav {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.gallery__nav button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  transition: border-color var(--dur-fast) ease;
+}
+
+.gallery__nav button:hover {
+  border-color: var(--text);
+}
+
+.gallery__thumbs {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding: 3px;
+}
+
+.gallery__thumbs button {
+  display: block;
+  width: 5.5rem;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  opacity: 0.55;
+  transition: opacity var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.gallery__thumbs button:hover,
+.gallery__thumbs button[aria-current] {
+  opacity: 1;
+}
+
+.gallery__thumbs button[aria-current] {
+  border-color: var(--accent);
+}
+
+.gallery__thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.dialog__body {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.dialog__body h3 {
+  color: var(--text-faint);
+  margin-bottom: var(--space-3);
+}
+
+.dialog__lead {
+  font-size: var(--text-lg);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.dialog__list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.dialog__list li {
+  position: relative;
+  padding-left: var(--space-5);
+  color: var(--text-muted);
+}
+
+.dialog__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 0.6rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+.dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 860px) {
+  .dialog__body {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    column-gap: var(--space-8);
+  }
+
+  .dialog__body > section:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .dialog__actions {
+    grid-column: 1 / -1;
+  }
+}

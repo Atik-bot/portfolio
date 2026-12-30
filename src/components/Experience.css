@@ -1,0 +1,107 @@
+.timeline {
+  position: relative;
+  border-top: 1px solid var(--line-strong);
+}
+
+.timeline__item {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-6) 0 var(--space-6) var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Graph-style rail: a node per entry, joined by a vertical edge */
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.timeline__item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(var(--space-6) + 0.45rem);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--text-muted);
+}
+
+.timeline__item.is-current::after {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+}
+
+.timeline__period {
+  align-self: start;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  color: var(--text-muted);
+  padding-top: 0.2rem;
+}
+
+.timeline__now {
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 500;
+}
+
+.timeline__role {
+  font-size: var(--text-xl);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.timeline__org {
+  color: var(--accent-text);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  margin-top: var(--space-1);
+}
+
+.timeline__desc {
+  color: var(--text-muted);
+  max-width: 60ch;
+  margin-top: var(--space-3);
+}
+
+.timeline__list {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  color: var(--text-muted);
+}
+
+.timeline__tech {
+  margin-top: var(--space-4);
+}
+
+.timeline__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  min-height: 2.75rem;
+}
+
+@media (min-width: 860px) {
+  .timeline__item {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--space-7);
+    padding-left: var(--space-7);
+  }
+}
